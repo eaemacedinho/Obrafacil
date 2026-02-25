@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ObraFácil – Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #F5A623;
+    --amber-light: #FFD07A;
+    --amber-dark: #D4880A;
+    --charcoal: #1A1D23;
+    --charcoal-mid: #252931;
+    --charcoal-light: #2F343E;
+    --concrete: #3D424E;
+    --dust: #6B7280;
+    --fog: #9CA3AF;
+    --white: #F9F7F4;
+    --green: #22C55E;
+    --red: #EF4444;
+    --blue: #3B82F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0F1115;
+    color: var(--white);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  /* ─── HEADER PAGE ─── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .page-header .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1px;
+  }
+  .page-header .logo span { color: var(--amber); }
+  .page-header p {
+    color: var(--fog);
+    font-size: 15px;
+    margin-top: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SCREEN WRAPPER ─── */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 360px));
+    gap: 32px;
+    justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .screen-card {
+    background: var(--charcoal);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    animation: fadeUp 0.6s ease both;
+  }
+  .screen-card:nth-child(2) { animation-delay: 0.1s; }
+  .screen-card:nth-child(3) { animation-delay: 0.2s; }
+  .screen-card:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen-label {
+    background: var(--charcoal-mid);
+    padding: 12px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .screen-label .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+
+  .screen-body { padding: 20px; }
+
+  /* ─── MOBILE SHELL ─── */
+  .mobile-shell {
+    background: #0F1115;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ─── STATUS BAR ─── */
+  .status-bar {
+    background: var(--charcoal);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--fog);
+  }
+
+  /* ─── NAV BAR ─── */
+  .top-nav {
+    background: var(--charcoal);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber-dark), var(--amber));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--charcoal);
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  /* ─── GREETING ─── */
+  .greeting {
+    padding: 16px 16px 8px;
+  }
+  .greeting .sub { font-size: 12px; color: var(--fog); margin-bottom: 4px; }
+  .greeting .main { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .greeting .main span { color: var(--amber); }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .stat-chip {
+    background: var(--charcoal-light);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .stat-chip .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-chip .lbl { font-size: 10px; color: var(--fog); margin-top: 2px; line-height: 1.2; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    padding: 8px 16px 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--fog);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .section-title a { color: var(--amber); font-size: 11px; text-decoration: none; }
+
+  /* ─── OBRA CARD ─── */
+  .obra-card {
+    margin: 0 16px 8px;
+    background: var(--charcoal-light);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .obra-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+  .obra-card.green::before { background: var(--green); }
+  .obra-card.amber::before { background: var(--amber); }
+  .obra-card.red::before { background: var(--red); }
+
+  .obra-card .obra-top {
+    display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;
+  }
+  .obra-card .obra-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px; line-height: 1.1;
+  }
+  .obra-card .obra-client { font-size: 11px; color: var(--fog); margin-top: 2px; }
+  .obra-card .badge {
+    font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.5px;
+  }
+  .badge.ok { background: rgba(34,197,94,0.15); color: var(--green); }
+  .badge.warn { background: rgba(245,166,35,0.15); color: var(--amber); }
+  .badge.late { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .progress-bar {
+    height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px;
+    margin: 8px 0 4px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 4px; transition: width 0.8s ease;
+  }
+  .progress-fill.green { background: var(--green); }
+  .progress-fill.amber { background: var(--amber); }
+  .progress-fill.red { background: var(--red); }
+
+  .obra-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--fog);
+  }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    background: var(--charcoal);
+    padding: 10px 8px;
+    display: flex; justify-content: space-around;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 4px;
+  }
+  .bnav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 9px; color: var(--fog); cursor: pointer;
+    padding: 4px 12px; border-radius: 8px;
+  }
+  .bnav-item.active { color: var(--amber); }
+  .bnav-item.active .bnav-icon { background: rgba(245,166,35,0.12); }
+  .bnav-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* ─── SCREEN 2: OBRA DETAIL ─── */
+  .obra-hero {
+    background: linear-gradient(135deg, #1a2435 0%, var(--charcoal) 100%);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .obra-hero::after {
+    content: '';
+    position: absolute; top: -20px; right: -20px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+  }
+  .obra-hero .back-btn {
+    font-size: 20px; cursor: pointer; margin-bottom: 10px; display: block; color: var(--fog);
+  }
+  .obra-hero .h-name {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; line-height: 1;
+  }
+  .obra-hero .h-sub { font-size: 12px; color: var(--fog); margin-top: 4px; }
+  .obra-hero .h-progress {
+    margin-top: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .h-pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px; font-weight: 800; color: var(--amber); line-height: 1;
+  }
+  .h-bar-wrap { flex: 1; }
+  .h-bar-label { font-size: 10px; color: var(--fog); margin-bottom: 4px; }
+  .h-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .h-bar-fill { height: 100%; background: linear-gradient(90deg, var(--amber-dark), var(--amber)); border-radius: 4px; width: 68%; }
+
+  /* ─── TABS ─── */
+  .tabs {
+    display: flex; background: var(--charcoal-mid);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .tab {
+    flex: 1; padding: 10px 4px; text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--fog); cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  .tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+
+  /* ─── CRONOGRAMA ─── */
+  .crono-item {
+    margin: 0 16px 6px;
+    background: var(--charcoal-light);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .crono-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  }
+  .crono-name {
+    font-size: 13px; font-weight: 600;
+  }
+  .crono-date { font-size: 10px; color: var(--fog); }
+  .crono-prog-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .crono-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; min-width: 36px; }
+  .crono-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .crono-fill { height: 100%; border-radius: 4px; }
+
+  /* ─── PHOTO GRID ─── */
+  .photo-section { padding: 12px 16px; }
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .photo-thumb {
+    border-radius: 8px; overflow: hidden; position: relative; aspect-ratio: 4/3;
+  }
+  .photo-thumb .ph-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .photo-thumb .ph-date {
+    position: absolute; bottom: 4px; right: 4px;
+    background: rgba(0,0,0,0.7); border-radius: 4px;
+    padding: 2px 6px; font-size: 9px; color: var(--amber);
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .add-photo {
+    border-radius: 8px; aspect-ratio: 4/3;
+    border: 2px dashed rgba(245,166,35,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: rgba(245,166,35,0.5); cursor: pointer;
+  }
+
+  /* ─── SCREEN 3: RELATÓRIO ─── */
+  .report-hero {
+    background: linear-gradient(160deg, #F5A623 0%, #D4880A 100%);
+    padding: 20px 16px;
+    color: var(--charcoal);
+  }
+  .report-hero .rh-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    opacity: 0.7; margin-bottom: 4px;
+  }
+  .report-hero .rh-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 800; line-height: 1;
+  }
+  .report-hero .rh-sub { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+  .report-hero .rh-date {
+    margin-top: 12px; font-size: 11px; font-weight: 600; opacity: 0.8;
+  }
+
+  .report-section { padding: 14px 16px; }
+  .report-section .rs-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--fog);
+    margin-bottom: 10px;
+  }
+
+  .report-pct-row {
+    display: flex; align-items: center; margin-bottom: 8px; gap: 10px;
+  }
+  .rpr-name { font-size: 12px; flex: 1; }
+  .rpr-bar { width: 80px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .rpr-fill { height: 100%; background: var(--amber); border-radius: 4px; }
+  .rpr-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; color: var(--amber); min-width: 32px; text-align: right; }
+
+  .report-photos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 12px; }
+  .rp-thumb {
+    border-radius: 6px; overflow: hidden; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+
+  .share-btn {
+    margin: 0 16px 14px;
+    background: var(--amber);
+    color: var(--charcoal);
+    border: none; border-radius: 10px;
+    width: calc(100% - 32px);
+    padding: 13px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  /* ─── SCREEN 4: LISTA DE COMPRAS ─── */
+  .lista-header {
+    padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .lista-header .lh-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800;
+  }
+  .lista-header .lh-total {
+    text-align: right;
+  }
+  .lh-total .t-label { font-size: 10px; color: var(--fog); }
+  .lh-total .t-value {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; color: var(--amber);
+  }
+
+  .compra-item {
+    margin: 0 16px 6px;
+    background: var(--charcoal-light);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .ci-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; flex-shrink: 0;
+  }
+  .ci-check.done { background: var(--green); border-color: var(--green); }
+  .ci-info { flex: 1; }
+  .ci-name { font-size: 13px; font-weight: 500; }
+  .ci-name.done-text { text-decoration: line-through; color: var(--fog); }
+  .ci-qty { font-size: 11px; color: var(--fog); margin-top: 1px; }
+  .ci-price { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; color: var(--fog); }
+  .ci-price.done-price { color: var(--green); }
+
+  .add-item-btn {
+    margin: 8px 16px 14px;
+    background: rgba(245,166,35,0.1);
+    border: 1px dashed rgba(245,166,35,0.4);
+    border-radius: 10px;
+    padding: 12px;
+    width: calc(100% - 32px);
+    text-align: center;
+    color: var(--amber);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: rgba(255,255,255,0.05); margin: 4px 16px; }
+
+  /* ─── FOOTER TAG ─── */
+  .footer-area {
+    text-align: center;
+    margin-top: 60px;
+    padding-bottom: 40px;
+    color: var(--dust);
+    font-size: 13px;
+  }
+  .footer-area strong { color: var(--fog); }
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo">Obra<span>Fácil</span></div>
+  <p>Mockup de Interface · SaaS Construção Civil</p>
+</div>
+
+<div class="screens-grid">
+
+  <!-- ══════════════════════════════════ SCREEN 1: DASHBOARD ══════════════════════════════════ -->
+  <div class="screen-card">
+    <div class="screen-label"><span class="dot"></span>Tela 01 — Dashboard Principal</div>
+    <div class="screen-body">
+      <div class="mobile-shell">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span>📶 🔋</span>
+        </div>
+        <div class="top-nav">
+          <div class="nav-logo">Obra<span>Fácil</span></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;cursor:pointer;">🔔</span>
+            <div class="nav-avatar">MJ</div>
+          </div>
+        </div>
+
+        <div class="greeting">
+          <div class="sub">Bom dia, Mestre 👷</div>
+          <div class="main">Marcelão<span> • Primavera MT</span></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip">
+            <div class="num">7</div>
+            <div class="lbl">obras ativas</div>
+          </div>
+          <div class="stat-chip">
+            <div class="num" style="color:var(--green);">4</div>
+            <div class="lbl">no prazo</div>
+          </div>
+          <div class="stat-chip">
+            <div class="num" style="color:var(--red);">2</div>
+            <div class="lbl">atrasadas</div>
+          </div>
+        </div>
+
+        <div class="section-title">Obras <a href="#">ver todas →</a></div>
+
+        <div class="obra-card green">
+          <div class="obra-top">
+            <div>
+              <div class="obra-name">Res. Família Souza</div>
+              <div class="obra-client">Rua das Palmeiras, 48</div>
+            </div>
+            <span class="badge ok">NO PRAZO</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill green" style="width:68%"></div></div>
+          <div class="obra-bottom">
+            <span>68% concluído</span>
+            <span>Entrega: 15/04</span>
+          </div>
+        </div>
+
+        <div class="obra-card amber">
+          <div class="obra-top">
+            <div>
+              <div class="obra-name">Pacaembu Bloco C</div>
+              <div class="obra-client">Lote 47 – Setor Industrial</div>
+            </div>
+            <span class="badge warn">ATENÇÃO</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:42%"></div></div>
+          <div class="obra-bottom">
+            <span>42% concluído</span>
+            <span>Entrega: 28/03</span>
+          </div>
+        </div>
+
+        <div class="obra-card red">
+          <div class="obra-top">
+            <div>
+              <div class="obra-name">Galpão LogiPrima</div>
+              <div class="obra-client">Rod. BR-163 km 312</div>
+            </div>
+            <span class="badge late">ATRASADA</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill red" style="width:25%"></div></div>
+          <div class="obra-bottom">
+            <span>25% concluído</span>
+            <span>Entrega: 10/03</span>
+          </div>
+        </div>
+
+        <div class="divider" style="margin:8px 16px;"></div>
+
+        <div class="bottom-nav">
+          <div class="bnav-item active">
+            <div class="bnav-icon">🏗️</div>
+            <span>Obras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📋</div>
+            <span>Compras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">👷</div>
+            <span>Equipe</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📊</div>
+            <span>Relatos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ SCREEN 2: DETALHE DA OBRA ══════════════════════════════════ -->
+  <div class="screen-card">
+    <div class="screen-label"><span class="dot"></span>Tela 02 — Detalhes da Obra + Fotos</div>
+    <div class="screen-body">
+      <div class="mobile-shell">
+        <div class="status-bar">
+          <span>9:44</span>
+          <span>📶 🔋</span>
+        </div>
+
+        <div class="obra-hero">
+          <span class="back-btn">← </span>
+          <div class="h-name">Res. Família Souza</div>
+          <div class="h-sub">Rua das Palmeiras, 48 · 3 pavimentos</div>
+          <div class="h-progress">
+            <div class="h-pct">68%</div>
+            <div class="h-bar-wrap">
+              <div class="h-bar-label">Progresso geral</div>
+              <div class="h-bar"><div class="h-bar-fill"></div></div>
+              <div style="font-size:10px;color:var(--amber-light);margin-top:4px;">Entrega: 15 de Abril, 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active">Cronograma</div>
+          <div class="tab">Fotos</div>
+          <div class="tab">Finanças</div>
+          <div class="tab">Equipe</div>
+        </div>
+
+        <div style="padding:12px 0 4px;">
+          <div class="crono-item">
+            <div class="crono-top">
+              <div class="crono-name">🏗️ Fundação</div>
+              <span class="badge ok">CONCLUÍDO</span>
+            </div>
+            <div class="crono-prog-row">
+              <span class="crono-pct" style="color:var(--green);">100%</span>
+              <div class="crono-bar"><div class="crono-fill" style="width:100%;background:var(--green);"></div></div>
+            </div>
+          </div>
+
+          <div class="crono-item">
+            <div class="crono-top">
+              <div class="crono-name">🧱 Alvenaria</div>
+              <span class="badge ok">CONCLUÍDO</span>
+            </div>
+            <div class="crono-prog-row">
+              <span class="crono-pct" style="color:var(--green);">100%</span>
+              <div class="crono-bar"><div class="crono-fill" style="width:100%;background:var(--green);"></div></div>
+            </div>
+          </div>
+
+          <div class="crono-item">
+            <div class="crono-top">
+              <div class="crono-name">⚡ Elétrica</div>
+              <span class="badge warn">EM ANDAMENTO</span>
+            </div>
+            <div class="crono-prog-row">
+              <span class="crono-pct" style="color:var(--amber);">75%</span>
+              <div class="crono-bar"><div class="crono-fill" style="width:75%;background:var(--amber);"></div></div>
+            </div>
+          </div>
+
+          <div class="crono-item">
+            <div class="crono-top">
+              <div class="crono-name">💧 Hidráulica</div>
+              <span class="badge warn">EM ANDAMENTO</span>
+            </div>
+            <div class="crono-prog-row">
+              <span class="crono-pct" style="color:var(--amber);">60%</span>
+              <div class="crono-bar"><div class="crono-fill" style="width:60%;background:var(--amber);"></div></div>
+            </div>
+          </div>
+
+          <div class="crono-item">
+            <div class="crono-top">
+              <div class="crono-name">🎨 Acabamento</div>
+              <span class="badge" style="background:rgba(107,114,128,0.15);color:var(--fog);">PENDENTE</span>
+            </div>
+            <div class="crono-prog-row">
+              <span class="crono-pct" style="color:var(--dust);">0%</span>
+              <div class="crono-bar"><div class="crono-fill" style="width:0%;background:var(--dust);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="bnav-item active">
+            <div class="bnav-icon">🏗️</div>
+            <span>Obras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📋</div>
+            <span>Compras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">👷</div>
+            <span>Equipe</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📊</div>
+            <span>Relatos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ SCREEN 3: RELATÓRIO DO CLIENTE ══════════════════════════════════ -->
+  <div class="screen-card">
+    <div class="screen-label"><span class="dot"></span>Tela 03 — Relatório para o Cliente</div>
+    <div class="screen-body">
+      <div class="mobile-shell">
+        <div class="status-bar">
+          <span>9:48</span>
+          <span>📶 🔋</span>
+        </div>
+
+        <div class="report-hero">
+          <div class="rh-label">Relatório de Progresso</div>
+          <div class="rh-title">Res. Família Souza</div>
+          <div class="rh-sub">Rua das Palmeiras, 48 · Primavera do Leste, MT</div>
+          <div class="rh-date">Gerado em 25 de Fevereiro, 2025</div>
+        </div>
+
+        <div class="report-section">
+          <div class="rs-title">Progresso por Etapa</div>
+
+          <div class="report-pct-row">
+            <span class="rpr-name">🏗️ Fundação</span>
+            <div class="rpr-bar"><div class="rpr-fill" style="width:100%;background:var(--green);"></div></div>
+            <span class="rpr-pct" style="color:var(--green);">100%</span>
+          </div>
+          <div class="report-pct-row">
+            <span class="rpr-name">🧱 Alvenaria</span>
+            <div class="rpr-bar"><div class="rpr-fill" style="width:100%;background:var(--green);"></div></div>
+            <span class="rpr-pct" style="color:var(--green);">100%</span>
+          </div>
+          <div class="report-pct-row">
+            <span class="rpr-name">⚡ Elétrica</span>
+            <div class="rpr-bar"><div class="rpr-fill" style="width:75%;"></div></div>
+            <span class="rpr-pct">75%</span>
+          </div>
+          <div class="report-pct-row">
+            <span class="rpr-name">💧 Hidráulica</span>
+            <div class="rpr-bar"><div class="rpr-fill" style="width:60%;"></div></div>
+            <span class="rpr-pct">60%</span>
+          </div>
+          <div class="report-pct-row">
+            <span class="rpr-name">🎨 Acabamento</span>
+            <div class="rpr-bar"><div class="rpr-fill" style="width:0%;"></div></div>
+            <span class="rpr-pct" style="color:var(--dust);">0%</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="report-section">
+          <div class="rs-title">Fotos da Semana</div>
+          <div class="report-photos">
+            <div class="rp-thumb" style="background:rgba(245,166,35,0.1);">🏠</div>
+            <div class="rp-thumb" style="background:rgba(34,197,94,0.1);">⚡</div>
+            <div class="rp-thumb" style="background:rgba(59,130,246,0.1);">💧</div>
+          </div>
+          <div style="font-size:11px;color:var(--fog);text-align:center;">
+            +8 fotos registradas esta semana
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="report-section" style="padding-bottom:8px;">
+          <div class="rs-title">Mensagem do Mestre</div>
+          <div style="background:var(--charcoal-light);border-radius:10px;padding:12px;font-size:12px;line-height:1.6;color:var(--fog);border:1px solid rgba(255,255,255,0.05);">
+            "Semana produtiva. Elétrica avançando bem. Hidráulica do banheiro suite finaliza terça. Sem pendências de material no momento. 🤙"
+          </div>
+        </div>
+
+        <button class="share-btn">📲 Enviar pro WhatsApp do Cliente</button>
+
+        <div class="bottom-nav">
+          <div class="bnav-item">
+            <div class="bnav-icon">🏗️</div>
+            <span>Obras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📋</div>
+            <span>Compras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">👷</div>
+            <span>Equipe</span>
+          </div>
+          <div class="bnav-item active">
+            <div class="bnav-icon">📊</div>
+            <span>Relatos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ SCREEN 4: LISTA DE COMPRAS ══════════════════════════════════ -->
+  <div class="screen-card">
+    <div class="screen-label"><span class="dot"></span>Tela 04 — Lista de Compras</div>
+    <div class="screen-body">
+      <div class="mobile-shell">
+        <div class="status-bar">
+          <span>9:52</span>
+          <span>📶 🔋</span>
+        </div>
+
+        <div class="top-nav">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;">
+            ← Lista de Compras
+          </div>
+          <span style="font-size:20px;">➕</span>
+        </div>
+
+        <div class="lista-header">
+          <div>
+            <div class="lh-title">Res. Família Souza</div>
+            <div style="font-size:11px;color:var(--fog);margin-top:3px;">7 itens · 2 já comprados</div>
+          </div>
+          <div class="lh-total">
+            <div class="t-label">Total estimado</div>
+            <div class="t-value">R$ 4.380</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="padding-top:0;">Pendentes</div>
+
+        <div class="compra-item">
+          <div class="ci-check"></div>
+          <div class="ci-info">
+            <div class="ci-name">Cimento CP-II (sc 50kg)</div>
+            <div class="ci-qty">40 sacos · Constrular Primavera</div>
+          </div>
+          <div class="ci-price">R$ 1.200</div>
+        </div>
+
+        <div class="compra-item">
+          <div class="ci-check"></div>
+          <div class="ci-info">
+            <div class="ci-name">Fio 2,5mm rolo 100m</div>
+            <div class="ci-qty">5 rolos · a comprar</div>
+          </div>
+          <div class="ci-price">R$ 680</div>
+        </div>
+
+        <div class="compra-item">
+          <div class="ci-check"></div>
+          <div class="ci-info">
+            <div class="ci-name">Tubo PVC 100mm (6m)</div>
+            <div class="ci-qty">12 barras · Hydralit</div>
+          </div>
+          <div class="ci-price">R$ 540</div>
+        </div>
+
+        <div class="compra-item">
+          <div class="ci-check"></div>
+          <div class="ci-info">
+            <div class="ci-name">Tinta látex branca 18L</div>
+            <div class="ci-qty">6 latas · cotação pendente</div>
+          </div>
+          <div class="ci-price">R$ 960</div>
+        </div>
+
+        <div class="compra-item">
+          <div class="ci-check"></div>
+          <div class="ci-info">
+            <div class="ci-name">Telha ondulada 2,44m</div>
+            <div class="ci-qty">50 peças</div>
+          </div>
+          <div class="ci-price">R$ 750</div>
+        </div>
+
+        <div class="section-title">Comprados</div>
+
+        <div class="compra-item" style="opacity:0.6;">
+          <div class="ci-check done">✓</div>
+          <div class="ci-info">
+            <div class="ci-name done-text">Areia grossa (m³)</div>
+            <div class="ci-qty">8m³ · entregue 18/02</div>
+          </div>
+          <div class="ci-price done-price">R$ 160</div>
+        </div>
+
+        <div class="compra-item" style="opacity:0.6;">
+          <div class="ci-check done">✓</div>
+          <div class="ci-info">
+            <div class="ci-name done-text">Vergalhão CA-50 10mm</div>
+            <div class="ci-qty">100kg · entregue 15/02</div>
+          </div>
+          <div class="ci-price done-price">R$ 890</div>
+        </div>
+
+        <div class="add-item-btn">+ Adicionar Item</div>
+
+        <div class="bottom-nav">
+          <div class="bnav-item">
+            <div class="bnav-icon">🏗️</div>
+            <span>Obras</span>
+          </div>
+          <div class="bnav-item active">
+            <div class="bnav-icon">📋</div>
+            <span>Compras</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">👷</div>
+            <span>Equipe</span>
+          </div>
+          <div class="bnav-item">
+            <div class="bnav-icon">📊</div>
+            <span>Relatos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-area">
+  <strong>ObraFácil</strong> · Mockup Conceitual · Primavera do Leste, MT<br>
+  <span style="font-size:11px;margin-top:6px;display:block;">Feito para empreiteiro usar — rápido, simples, direto</span>
+</div>
+
+</body>
+</html>
